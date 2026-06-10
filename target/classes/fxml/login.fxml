@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ru.mikro.animeplayer.controller.LoginController"
+      alignment="CENTER"
+      spacing="12"
+      style="-fx-background-color: #1a1a2e;"
+      prefWidth="400"
+      prefHeight="350">
+
+    <padding>
+        <Insets top="50" right="50" bottom="50" left="50"/>
+    </padding>
+
+    <Label text="Вход в систему"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #e94560;"/>
+
+    <TextField fx:id="usernameField"
+               promptText="Логин"
+               maxWidth="250"
+               style="-fx-background-color: #16213e; -fx-text-fill: white; -fx-prompt-text-fill: #666;"/>
+
+    <PasswordField fx:id="passwordField"
+                   promptText="Пароль"
+                   maxWidth="250"
+                   style="-fx-background-color: #16213e; -fx-text-fill: white; -fx-prompt-text-fill: #666;"/>
+
+    <Label fx:id="errorLabel"
+           text=""
+           textFill="RED"/>
+
+    <Button fx:id="loginButton"
+            text="Войти"
+            onAction="#handleLogin"
+            prefWidth="250"
+            style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 14px;"/>
+
+    <Button text="%login.register" onAction="#handleShowRegister"
+            style="-fx-background-color: transparent; -fx-text-fill: #a0a0a0; -fx-font-size: 13px; -fx-cursor: hand;"/>
+
+</VBox>

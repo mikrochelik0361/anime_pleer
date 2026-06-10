@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ru.mikro.animeplayer.controller.AnimeDetailController"
+            prefWidth="1050"
+            prefHeight="700"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- Верхний хедер -->
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #16213e;" spacing="15">
+            <padding>
+                <Insets top="15" right="25" bottom="15" left="25"/>
+            </padding>
+            <Button fx:id="btnBack" text="← Назад к каталогу" onAction="#handleBack"
+                    style="-fx-background-color: transparent; -fx-text-fill: #e94560; -fx-font-size: 14px; -fx-cursor: hand; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblTitle" text="Название серии"
+                   style="-fx-font-size: 14px; -fx-text-fill: #a0a0a0; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <!-- Бесшовный ScrollPane для плавной прокрутки -->
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background: #1a1a2e; -fx-background-color: #1a1a2e; -fx-viewport-background-color: #1a1a2e; -fx-background-insets: 0; -fx-padding: 0;">
+
+            <!-- Основной контейнер-сетка на две колонки -->
+            <HBox spacing="30" style="-fx-background-color: #1a1a2e;">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+
+                <!-- ================= ЛЕВАЯ КОЛОНКА (САЙДБАР) ================= -->
+                <VBox spacing="20" prefWidth="240" minWidth="240" maxWidth="240" HBox.hgrow="NEVER">
+
+                    <!-- Постер аниме с закругленными углами в стиле Шикимори -->
+                    <StackPane minWidth="240" minHeight="330" prefWidth="240" prefHeight="330" maxWidth="240" maxHeight="330"
+                               style="-fx-background-color: #0f3460; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 15, 0, 0, 4);">
+                        <!-- Наш постер с id="imgPoster" -->
+                        <ImageView fx:id="imgPoster" fitWidth="240" fitHeight="330" preserveRatio="false" />
+                    </StackPane>
+
+                    <!-- Выбор статуса (как на Шикимори: «Хочу посмотреть», «Смотрю») -->
+                    <VBox spacing="8" style="-fx-background-color: #16213e; -fx-background-radius: 8; -fx-padding: 15;">
+                        <Label text="Статус просмотра" style="-fx-text-fill: #a0a0a0; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cmbStatus" promptText="Выберите статус" maxWidth="1.7976931348623157E308"
+                                  style="-fx-background-color: #0f3460; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                    </VBox>
+
+                    <!-- Кнопка добавления в Избранное/Плейлисты -->
+                    <Button fx:id="btnAddToPlaylist" text="➕ Добавить в списки" onAction="#handleAddToPlaylist"
+                            prefHeight="40" maxWidth="1.7976931348623157E308"
+                            style="-fx-background-color: transparent; -fx-text-fill: #e94560; -fx-border-color: #e94560; -fx-border-width: 1.5; -fx-border-radius: 6; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+
+                    <!-- Информационная карточка тайтла (Характеристики) -->
+                    <VBox spacing="10" style="-fx-background-color: #16213e; -fx-background-radius: 8; -fx-padding: 15;">
+                        <Label text="Информация" style="-fx-font-weight: bold; -fx-text-fill: white; -fx-font-size: 15px;"/>
+                        <Separator style="-fx-background-color: #2e3856; -fx-opacity: 0.2;"/>
+
+                        <HBox spacing="10">
+                            <Label text="Тип:" prefWidth="75" style="-fx-text-fill: #a0a0a0; -fx-font-size: 13px;"/>
+                            <Label fx:id="lblType" text="ТВ-сериал" style="-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                        </HBox>
+                        <HBox spacing="10">
+                            <Label text="Эпизоды:" prefWidth="75" style="-fx-text-fill: #a0a0a0; -fx-font-size: 13px;"/>
+                            <Label fx:id="lblEpisodes" text="25" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+                        </HBox>
+                        <HBox spacing="10">
+                            <Label text="Год выхода:" prefWidth="75" style="-fx-text-fill: #a0a0a0; -fx-font-size: 13px;"/>
+                            <Label fx:id="lblYear" text="2013" style="-fx-text-fill: white; -fx-font-size: 13px;"/>
+                        </HBox>
+                        <HBox spacing="10">
+                            <Label text="Студия:" prefWidth="75" style="-fx-text-fill: #a0a0a0; -fx-font-size: 13px;"/>
+                            <Label fx:id="lblStudio" text="Wit Studio" style="-fx-text-fill: white; -fx-font-size: 13px;" wrapText="true"/>
+                        </HBox>
+                        <HBox spacing="10">
+                            <Label text="Рейтинг:" prefWidth="75" style="-fx-text-fill: #a0a0a0; -fx-font-size: 13px;"/>
+                            <Label fx:id="lblRating" text="⭐ 8.8" style="-fx-text-fill: #f1c40f; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                        </HBox>
+                        <VBox spacing="4">
+                            <Label text="Жанры:" style="-fx-text-fill: #a0a0a0; -fx-font-size: 13px;"/>
+                            <Label fx:id="lblGenres" text="Экшен, Фэнтези, Драма" style="-fx-text-fill: #e94560; -fx-font-size: 13px;" wrapText="true"/>
+                        </VBox>
+                    </VBox>
+                </VBox>
+
+                <!-- ================= ПРАВАЯ КОЛОНКА (КОНТЕНТ) ================= -->
+                <VBox spacing="25" HBox.hgrow="ALWAYS">
+
+                    <!-- Блок заголовков -->
+                    <VBox spacing="5">
+                        <Label fx:id="lblTitleRu" text="Атака титанов" wrapText="true"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label fx:id="lblTitleEn" text="Attack on Titan" wrapText="true"
+                               style="-fx-font-size: 16px; -fx-text-fill: #a0a0a0;"/>
+                    </VBox>
+
+                    <!-- Огромная акцентная кнопка "Смотреть аниме" -->
+                    <HBox>
+                        <Button fx:id="btnWatch" text="▶  Смотреть онлайн" onAction="#handleWatch"
+                                prefHeight="50" prefWidth="280"
+                                style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(233,69,96,0.3), 10, 0, 0, 3);"/>
+                        <Button fx:id="btnEdit" text="⚙  Редактировать" onAction="#handleEdit"
+                                prefHeight="50" prefWidth="180" visible="false" managed="false"
+                                style="-fx-background-color: #16213e; -fx-text-fill: #a0a0a0; -fx-border-color: #a0a0a0; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                    </HBox>
+
+                    <!-- Описание (Синопсис) в темной карточке -->
+                    <VBox spacing="12" style="-fx-background-color: #16213e; -fx-background-radius: 8; -fx-padding: 20;">
+                        <Label text="Описание аниме"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Separator style="-fx-background-color: #2e3856; -fx-opacity: 0.1;"/>
+                        <Label fx:id="lblDescription" text="Описание аниме..."
+                               wrapText="true"
+                               style="-fx-font-size: 14px; -fx-text-fill: #d0d0d0; -fx-line-spacing: 1.4;"
+                               maxWidth="1.7976931348623157E308"/>
+                    </VBox>
+
+                    <!-- Список серий -->
+                    <VBox spacing="12" VBox.vgrow="ALWAYS">
+                        <Label text="Список серий" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <ListView fx:id="listEpisodes" minHeight="200" prefHeight="250" VBox.vgrow="ALWAYS"
+                                  style="-fx-background-color: #16213e; -fx-control-inner-background: #16213e; -fx-control-inner-background-alt: #16213e; -fx-text-fill: white; -fx-background-radius: 8; -fx-border-color: transparent;"/>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

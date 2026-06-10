@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ru.mikro.animeplayer.controller.MyListsController"
+            prefWidth="1100"
+            prefHeight="700"
+            style="-fx-background-color: #1a1a2e;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #16213e;" spacing="15">
+            <padding>
+                <Insets top="15" right="25" bottom="15" left="25"/>
+            </padding>
+            <Button fx:id="btnBack" text="%button.back" onAction="#handleBack"
+                    style="-fx-background-color: transparent; -fx-text-fill: #e94560; -fx-font-size: 14px; -fx-cursor: hand;"/>
+            <Label text="%title.mylists"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" prefWidth="220" minWidth="220" maxWidth="220" style="-fx-background-color: #16213e;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="%title.playlists"
+                   style="-fx-text-fill: #e94560; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <ListView fx:id="listPlaylists" prefHeight="300"
+                      style="-fx-background-color: #16213e; -fx-viewport-background-color: #16213e; -fx-background-insets: 0;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background: #1a1a2e; -fx-background-color: #1a1a2e; -fx-viewport-background-color: #1a1a2e; -fx-background-insets: 0; -fx-padding: 0;">
+            <FlowPane fx:id="animeGrid" hgap="20" vgap="20"
+                      style="-fx-background-color: #1a1a2e;">
+                <padding>
+                    <Insets top="25" right="25" bottom="25" left="25"/>
+                </padding>
+            </FlowPane>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

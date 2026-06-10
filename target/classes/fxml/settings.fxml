@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ru.mikro.animeplayer.controller.SettingsController"
+            prefWidth="1100"
+            prefHeight="700"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- Левое меню (Сайдбар) -->
+    <left>
+        <VBox spacing="10" prefWidth="220" minWidth="220" maxWidth="220" style="-fx-background-color: #16213e;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="ANIME PLAYER" style="-fx-text-fill: #e94560; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label text=""/>
+            <Button text="%menu.catalog" onAction="#handleCatalog" prefWidth="180"
+                    style="-fx-background-color: transparent; -fx-text-fill: #a0a0a0; -fx-cursor: hand;"/>
+            <Button text="%menu.mylists" onAction="#handleMyLists" prefWidth="180"
+                    style="-fx-background-color: transparent; -fx-text-fill: #a0a0a0; -fx-cursor: hand;"/>
+            <Button text="%menu.history" onAction="#handleHistory" prefWidth="180"
+                    style="-fx-background-color: transparent; -fx-text-fill: #a0a0a0; -fx-cursor: hand;"/>
+            <Button text="%menu.settings" prefWidth="180"
+                    style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-cursor: hand;"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="%menu.logout" onAction="#handleLogout" prefWidth="180"
+                    style="-fx-background-color: transparent; -fx-text-fill: #a0a0a0; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <!-- Шапка -->
+    <top>
+        <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: #16213e;">
+            <padding>
+                <Insets top="15" right="25" bottom="15" left="25"/>
+            </padding>
+            <Label text="%title.settings" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+
+    <!-- Контент -->
+    <center>
+        <VBox spacing="25" style="-fx-background-color: #1a1a2e;">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <Label text="%settings.language" style="-fx-font-size: 16px; -fx-text-fill: white;"/>
+                <ComboBox fx:id="cmbLanguage" prefWidth="180" style="-fx-background-color: #16213e; -fx-text-fill: white; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

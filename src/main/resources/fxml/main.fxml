@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ru.mikro.animeplayer.controller.MainController"
+            prefWidth="1100"
+            prefHeight="700"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- Сайдбар -->
+    <left>
+        <VBox spacing="10" prefWidth="220" minWidth="220" maxWidth="220" style="-fx-background-color: #16213e;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <Label text="ANIME PLAYER" style="-fx-text-fill: #e94560; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label text=""/>
+            <Button text="%menu.catalog" onAction="#handleCatalog" prefWidth="180"
+                    style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-cursor: hand;"/>
+            <Button fx:id="btnMyLists" text="%menu.mylists" onAction="#handleMyLists" prefWidth="180"
+                    style="-fx-background-color: transparent; -fx-text-fill: #a0a0a0; -fx-cursor: hand;"/>
+            <Button text="%menu.history" onAction="#handleHistory" prefWidth="180"
+                    style="-fx-background-color: transparent; -fx-text-fill: #a0a0a0; -fx-cursor: hand;"/>
+            <Button text="%menu.settings" onAction="#handleSettings" prefWidth="180"
+                    style="-fx-background-color: transparent; -fx-text-fill: #a0a0a0; -fx-cursor: hand;"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="%menu.logout" onAction="#handleLogout" prefWidth="180"
+                    style="-fx-background-color: transparent; -fx-text-fill: #a0a0a0; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <!-- Шапка со встроенными фильтрами -->
+    <top>
+        <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: #16213e;">
+            <padding>
+                <Insets top="15" right="25" bottom="15" left="25"/>
+            </padding>
+            <Label text="%title.catalog" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+            <!-- Выпадающий список жанров -->
+            <ComboBox fx:id="cmbGenreFilter" promptText="%filter.genre" prefWidth="140"
+                      style="-fx-background-color: #0f3460; -fx-background-radius: 6; -fx-cursor: hand;"/>
+
+            <!-- Выпадающий список типов -->
+            <ComboBox fx:id="cmbTypeFilter" promptText="%filter.type" prefWidth="130"
+                      style="-fx-background-color: #0f3460; -fx-background-radius: 6; -fx-cursor: hand;"/>
+
+            <!-- Выпадающий список сортировки -->
+            <ComboBox fx:id="cmbSort" promptText="%filter.sort" prefWidth="160"
+                      style="-fx-background-color: #0f3460; -fx-background-radius: 6; -fx-cursor: hand;"/>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <TextField fx:id="searchField" promptText="%search.placeholder" prefWidth="200"
+                       style="-fx-background-color: #0f3460; -fx-text-fill: white; -fx-background-radius: 6;"/>
+        </HBox>
+    </top>
+
+    <!-- Сетка каталога -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background: #1a1a2e; -fx-background-color: #1a1a2e; -fx-viewport-background-color: #1a1a2e; -fx-background-insets: 0; -fx-padding: 0;">
+            <FlowPane fx:id="animeGrid" hgap="20" vgap="20" style="-fx-background-color: #1a1a2e;" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="25" right="25" bottom="25" left="25"/>
+                </padding>
+            </FlowPane>
+        </ScrollPane>
+    </center>
+
+</BorderPane>
